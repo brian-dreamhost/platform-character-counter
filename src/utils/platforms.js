@@ -5,7 +5,6 @@ export const PLATFORMS = [
     limit: 280,
     seeMoreAt: null,
     urlLength: 23, // any URL counts as 23 chars on X
-    color: '#1DA1F2',
     tip: 'Any URL (short or long) counts as exactly 23 characters.',
   },
   {
@@ -13,7 +12,6 @@ export const PLATFORMS = [
     name: 'LinkedIn',
     limit: 3000,
     seeMoreAt: 210,
-    color: '#0A66C2',
     tip: '"See more" truncates at ~210 characters in the feed.',
   },
   {
@@ -21,7 +19,6 @@ export const PLATFORMS = [
     name: 'Instagram',
     limit: 2200,
     seeMoreAt: 125,
-    color: '#E1306C',
     tip: 'Only the first 125 characters show before "more" in the feed.',
   },
   {
@@ -29,7 +26,6 @@ export const PLATFORMS = [
     name: 'Facebook',
     limit: 63206,
     seeMoreAt: 477,
-    color: '#1877F2',
     tip: 'Engagement drops sharply after ~80 characters. Optimal posts are under 80 chars.',
   },
   {
@@ -37,7 +33,6 @@ export const PLATFORMS = [
     name: 'TikTok',
     limit: 2200,
     seeMoreAt: 100,
-    color: '#010101',
     tip: 'Caption truncates at ~100 characters on video page.',
   },
   {
@@ -45,7 +40,6 @@ export const PLATFORMS = [
     name: 'Threads',
     limit: 500,
     seeMoreAt: null,
-    color: '#000000',
     tip: 'No truncation, but keep under 150 for best engagement.',
   },
   {
@@ -53,7 +47,6 @@ export const PLATFORMS = [
     name: 'Pinterest',
     limit: 500,
     seeMoreAt: 50,
-    color: '#E60023',
     tip: 'Pin descriptions truncate at ~50 characters in grids.',
   },
   {
@@ -61,7 +54,6 @@ export const PLATFORMS = [
     name: 'YouTube',
     limit: 5000,
     seeMoreAt: 157,
-    color: '#FF0000',
     tip: '"Show more" appears after ~157 characters in description.',
   },
 ];

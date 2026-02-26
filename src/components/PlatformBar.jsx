@@ -24,7 +24,7 @@ export default function PlatformBar({ platform, text, normalizeUrls }) {
     : null;
 
   return (
-    <div className="card-gradient border border-metal/20 rounded-xl p-4 flex flex-col gap-2">
+    <div className="card-gradient border border-metal/20 rounded-2xl p-4 flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold text-white">{platform.name}</span>

@@ -16,12 +16,12 @@ export default function App() {
     <div className="bg-glow bg-grid min-h-screen">
       <div className="relative z-10 max-w-4xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
-        <nav className="mb-8 text-sm text-galactic">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-galactic">
           <a href="https://seo-tools-tau.vercel.app/" className="text-azure hover:text-white transition-colors">Free Tools</a>
-          <span className="mx-2 text-metal">/</span>
+          <span className="mx-2 text-metal" aria-hidden="true">/</span>
           <a href="https://seo-tools-tau.vercel.app/social-media/" className="text-azure hover:text-white transition-colors">Social Media Tools</a>
-          <span className="mx-2 text-metal">/</span>
-          <span className="text-cloudy">Platform Character Counter</span>
+          <span className="mx-2 text-metal" aria-hidden="true">/</span>
+          <span className="text-cloudy" aria-current="page">Platform Character Counter</span>
         </nav>
 
         {/* Header */}
@@ -42,13 +42,13 @@ export default function App() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setText(EXAMPLE)}
-                className="text-xs px-3 py-1.5 rounded-lg border border-metal/40 text-galactic hover:text-white hover:border-azure transition-colors"
+                className="text-xs px-3 py-2 min-h-[44px] rounded-lg border border-metal/40 text-galactic hover:text-white hover:border-azure transition-colors focus:outline-none focus:ring-2 focus:ring-azure focus:ring-offset-2 focus:ring-offset-abyss"
               >
                 Fill Example
               </button>
               <button
                 onClick={() => setText('')}
-                className="text-xs px-3 py-1.5 rounded-lg border border-metal/40 text-galactic hover:text-white hover:border-coral transition-colors"
+                className="text-xs px-3 py-2 min-h-[44px] rounded-lg border border-metal/40 text-galactic hover:text-white hover:border-coral transition-colors focus:outline-none focus:ring-2 focus:ring-coral focus:ring-offset-2 focus:ring-offset-abyss"
               >
                 Clear
               </button>
@@ -59,20 +59,23 @@ export default function App() {
             onChange={e => setText(e.target.value)}
             rows={5}
             placeholder="Type or paste your social media post here..."
+            aria-label="Your social media post"
             className="w-full bg-midnight border border-metal/30 rounded-lg p-3 text-sm text-white placeholder:text-galactic resize-y focus:outline-none focus:ring-2 focus:ring-azure focus:ring-offset-2 focus:ring-offset-abyss"
           />
 
           {/* Stats row */}
-          <div className="flex flex-wrap gap-4 mt-3 text-xs text-galactic">
-            <span>{words} word{words !== 1 ? 's' : ''}</span>
-            <span>{emojis} emoji{emojis !== 1 ? 's' : ''}</span>
-            <span>{hashtags} hashtag{hashtags !== 1 ? 's' : ''}</span>
-            <label className="flex items-center gap-1.5 cursor-pointer ml-auto">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 mt-3 text-xs text-galactic">
+            <div className="flex flex-wrap gap-4">
+              <span>{words} word{words !== 1 ? 's' : ''}</span>
+              <span>{emojis} emoji{emojis !== 1 ? 's' : ''}</span>
+              <span>{hashtags} hashtag{hashtags !== 1 ? 's' : ''}</span>
+            </div>
+            <label className="flex items-center gap-1.5 cursor-pointer sm:ml-auto min-h-[44px] sm:min-h-0">
               <input
                 type="checkbox"
                 checked={normalizeUrls}
                 onChange={e => setNormalizeUrls(e.target.checked)}
-                className="rounded"
+                className="rounded w-4 h-4 flex-shrink-0"
               />
               <span>X/Twitter URL normalization (URLs = 23 chars)</span>
             </label>
