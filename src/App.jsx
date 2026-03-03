@@ -8,13 +8,18 @@ export default function App() {
   const [text, setText] = useState('')
   const [normalizeUrls, setNormalizeUrls] = useState(true)
 
+  const fillTestData = () => {
+    setText('Excited to announce our new website redesign is live! 🎉 We focused on faster load times, better mobile UX, and cleaner navigation. Check it out at https://example.com and let us know what you think. #webdesign #UX #smallbusiness #launch')
+    setNormalizeUrls(true)
+  }
+
   const words = countWords(text)
   const emojis = countEmojis(text)
   const hashtags = countHashtags(text)
 
   return (
     <div className="bg-glow bg-grid min-h-screen">
-      <div className="relative z-10 max-w-4xl mx-auto px-4 py-12">
+      <div className="relative z-10 max-w-[1600px] mx-auto px-4 py-12">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-galactic">
           <a href="https://seo-tools-tau.vercel.app/" className="text-azure hover:text-white transition-colors">Free Tools</a>
@@ -33,6 +38,16 @@ export default function App() {
           <p className="text-cloudy text-lg max-w-2xl mx-auto">
             Type or paste your post and see instantly how it fits every platform — with live truncation previews so you know exactly what your audience sees before you hit publish.
           </p>
+        </div>
+
+        <div className="flex justify-end mb-4">
+          <button
+            type="button"
+            onClick={fillTestData}
+            className="px-3 py-1.5 text-xs font-mono bg-prince/20 text-prince border border-prince/30 rounded hover:bg-prince/30 transition-colors focus:outline-none focus:ring-2 focus:ring-prince focus:ring-offset-2 focus:ring-offset-abyss"
+          >
+            Fill Test Data
+          </button>
         </div>
 
         {/* Input area */}
@@ -84,12 +99,13 @@ export default function App() {
 
         {/* Platform bars */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {PLATFORMS.map(platform => (
+          {PLATFORMS.map((platform, index) => (
             <PlatformBar
               key={platform.id}
               platform={platform}
               text={text}
               normalizeUrls={normalizeUrls}
+              index={index}
             />
           ))}
         </div>
